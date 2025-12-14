@@ -1,17 +1,24 @@
 package com.govor.forza_set_up.Service;
 
-import com.govor.forza_set_up.Model.SetUp.BaseSetUp;
+import com.govor.forza_set_up.Model.Car;
+import com.govor.forza_set_up.Model.SetupResponse;
+import com.govor.forza_set_up.Model.Track;
+import com.govor.forza_set_up.Service.Rules.AlignmentRule;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 @Service
+@RequiredArgsConstructor
 public class SetUpService {
 
-    public BaseSetUp generateSimpleSetup(String track, String car) {
+    private final AlignmentRule alignmentRules;
 
-        BaseSetUp setUp = new BaseSetUp();
-        setUp.setAero(5.0f);
-        setUp.setCaster(3.0f);
+    public SetupResponse generateSetup(Track track, Car car) {
 
-        return setUp;
+        SetupResponse response = new SetupResponse();
+
+        response.setAlignment(alignmentRules.calculate(car, track));
+
+        return response;
     }
 }

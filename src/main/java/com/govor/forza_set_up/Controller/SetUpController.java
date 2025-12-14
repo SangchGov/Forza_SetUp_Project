@@ -1,6 +1,8 @@
 package com.govor.forza_set_up.Controller;
 
-import com.govor.forza_set_up.Model.SetUp.BaseSetUp;
+import com.govor.forza_set_up.Model.Car;
+import com.govor.forza_set_up.Model.SetupResponse;
+import com.govor.forza_set_up.Model.Track;
 import com.govor.forza_set_up.Service.SetUpService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -16,10 +18,10 @@ public class SetUpController {
     private final SetUpService setUpService;
 
     @GetMapping
-    public BaseSetUp getSetup(
-            @RequestParam String track,
-            @RequestParam String car
+    public SetupResponse getSetup(
+            @RequestParam Track track,
+            @RequestParam Car car
     ) {
-        return setUpService.generateSimpleSetup(track, car);
+        return setUpService.generateSetup(track, car);
     }
 }
